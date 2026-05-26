@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Week 2 Tutorial</title>
+  <link rel="stylesheet" type="text/css" href="style.css">
+  <style>
+    body {
+      transition: background-color 0.5s ease;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome<br>S20241329-SISTC Student Demo Page.<br>Enter your details</h1>
+  <input type="text" id="studentIdInput" placeholder="Enter Student ID or Name">
+  <button id="showProfileBtn">Button to Show profile of Student</button>
+  <h2 id="greeting"></h2>
+
+  <script>
+    const studentInput = document.getElementById("studentIdInput");
+    const showBtn = document.getElementById("showProfileBtn");
+    const greeting = document.getElementById("greeting");
+
+    const colorMap = {
+      0: "#f28b82", // Red
+      1: "#fbbc04", // Orange
+      2: "#fff475", // Yellow
+      3: "#ccff90", // Light Green
+      4: "#a7ffeb", // Aqua
+      5: "#cbf0f8", // Light Blue
+      6: "#aecbfa", // Blue
+      7: "#d7aefb", // Purple
+      8: "#fdcfe8", // Pink
+      9: "#e6c9a8"  // Brown
+    };
+
+    showBtn.addEventListener("click", () => {
+      const input = studentInput.value.trim();
+
+      if (!input) {
+        greeting.textContent = "Please enter a valid student ID or name.";
+        document.body.style.backgroundColor = "white";
+        return;
+      }
+
+      // Find the last digit in the input
+      const match = input.match(/\d(?=\D*$)/); // Gets last digit before non-digit or end
+
+      if (match) {
+        const digit = parseInt(match[0]);
+        const color = colorMap[digit];
+        document.body.style.backgroundColor = color;
+        greeting.textContent = `Hello, ${input}! Background based on digit ${digit}.`;
+      } else {
+        document.body.style.backgroundColor = "white";
+        greeting.textContent = `Hello, ${input}! (No digit found to color background.)`;
+      }
+    });
+  </script>
+</body>
+</html>

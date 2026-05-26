@@ -1,0 +1,26 @@
+<studentsDirectory>
+  <student id="1001">
+    <name>Emma Brown</name>
+    <email>emma.brown@student.unsw.edu.au</email>
+    <program>Computer Science</program>
+    <dob>2001-05-12</dob>
+    <phone>+61-400-123-456</phone>
+    <address>
+      <street>12 Kensington Rd</street>
+      <city>Sydney</city>
+      <postcode>2052</postcode>
+    </address>
+  </student>
+  <student id="1002">
+    <name>Liam Smith</name>
+    <email>liam.smith@student.sydney.edu.au</email>
+    <program>Data Science</program>
+    <dob>2000-11-28</dob>
+    <phone>+61-412-987-654</phone>
+    <address>
+      <street>45 George St</street>
+      <city>Sydney</city>
+      <postcode>2000</postcode>
+    </address>
+  </student>
+</studentsDirectory>

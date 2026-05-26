@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JSON Parsing Example</title>
+</head>
+<body>
+
+  <h2>Parsed Data Output</h2>
+  <p id="output"></p>
+
+  <script>
+    const data = '{"name": "Sara", "age": 23}';
+    const obj = JSON.parse(data);
+    document.getElementById("output").innerHTML = "Name: " + obj.name + ", Age: " + obj.age;
+  </script>
+
+</body>
+</html>

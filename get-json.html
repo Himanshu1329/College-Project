@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Get JSON Data from API</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+  <h2>Student from JSON Server</h2>
+  <div id="student-info"></div>
+
+  <script>
+    $.get("http://localhost:3001/students", function(data) {
+      const student = data[0]; // First student in the list
+      $("#student-info").html("Name: " + student.name + "<br>Skills: " + student.skills.join(", "));
+    });
+  </script>
+
+</body>
+</html>

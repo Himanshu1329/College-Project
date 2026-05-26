@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Week 2 Tutorial</title>
+  <link rel="stylesheet" type="text/css" href="style.css">
+  <style>
+    body {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 30px;
+  color:green;
+  transition: background-color 0.5s;
+}
+h1{
+  color:blue;
+  font-family: 'Times New Roman', Times, serif;;
+}
+h2{
+  color:red;
+}
+button{
+  text-decoration-color: aqua;
+}
+img {
+  max-width: 400px;
+  margin-top: 40px;
+  display: none;
+}
+  </style>
+</head>
+<body>
+  <h1>Welcome<br>S20241329-SISTC Student Demo Page.<br>Enter your details</h1>
+  
+  <input type="text" id="studentIdInput" placeholder="Enter Student ID or Name">
+  <button id="showProfileBtn">Button to Show profile of Student</button>
+  
+  <h2 id="greeting"></h2>
+  <img id="studentImage" src="" alt="Student Image">
+
+  <script>
+    const showProfileBtn = document.getElementById("showProfileBtn");
+    const studentIdInput = document.getElementById("studentIdInput");
+    const greeting = document.getElementById("greeting");
+    const studentImage = document.getElementById("studentImage");
+
+    const backgroundColors = [
+      "#FFC0CB", // 0 - pink
+      "#ADD8E6", // 1 - light blue
+      "#90EE90", // 2 - light green
+      "#FFFFE0", // 3 - light yellow
+      "#FFDAB9", // 4 - peach
+      "#E6E6FA", // 5 - lavender
+      "#D3D3D3", // 6 - light gray
+      "#FFA07A", // 7 - light salmon
+      "#F0E68C", // 8 - khaki
+      "#E0FFFF"  // 9 - light cyan
+    ];
+
+    showProfileBtn.addEventListener("click", function() {
+      const inputValue = studentIdInput.value.trim();
+      if (inputValue === "") {
+        greeting.textContent = "Please enter a student ID or name.";
+        return;
+      }
+
+      // Get last digit from input
+      const digits = inputValue.match(/\d+/g);
+      let lastDigit = 0;
+      if (digits && digits.length > 0) {
+        const lastChar = digits.join("").slice(-1);
+        lastDigit = parseInt(lastChar);
+      }
+
+      // Change background color
+      document.body.style.backgroundColor = backgroundColors[lastDigit];
+
+      // Show greeting
+      greeting.textContent = `Hello ${inputValue}!`;
+
+      // Handle image display for digits 1–6
+      if (lastDigit >= 1 && lastDigit <= 6) {
+        studentImage.src = `img${lastDigit}.jpg`; // e.g., img1.jpg
+        studentImage.style.display = "block";
+      } else {
+        studentImage.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>

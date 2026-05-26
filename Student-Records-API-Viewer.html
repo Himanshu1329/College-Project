@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Records API Viewer</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    h2 { color: #0077cc; }
+    .student-card {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 15px;
+      box-shadow: 1px 1px 5px #ddd;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Student Records (from JSON Server)</h2>
+  <div id="student-list"></div>
+
+  <script>
+    // Fetch and display student data
+    $.get("http://localhost:3001/students", function(data) {
+      data.forEach(function(student) {
+        $("#student-list").append(`
+          <div class="student-card">
+            <strong>ID:</strong> ${student.student_id} <br>
+            <strong>Name:</strong> ${student.name} <br>
+            <strong>Skills:</strong> ${student.skills.join(", ")} <br>
+            <strong>Active:</strong> ${student.is_active ? "Yes" : "No"}
+          </div>
+        `);
+      });
+    });
+  </script>
+
+</body>
+</html>

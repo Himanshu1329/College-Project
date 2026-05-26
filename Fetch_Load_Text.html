@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Fetch API Example</title>
+</head>
+<body>
+
+<h2>Fetch API Example</h2>
+<style>
+h2{
+   color: #ff0000;
+   text-align: center;
+}
+#demo {
+  font-size: 68px;
+  font-style: italic; /* still italic */
+  font-weight: bold;  /* optional */
+  text-align: center;
+  background: linear-gradient(to right, orange, violet, yellow, green, pink, indigo, red);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+</style>
+
+<button onclick="loadText()">Click Me!</button>
+<div id="demo" >Hello World</div>
+
+<script>
+function loadText() {
+  fetch('Welcome.txt')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('demo').innerHTML = data;
+    })
+    .catch(error => console.error('Error:', error));
+}
+</script>
+
+</body>
+</html>

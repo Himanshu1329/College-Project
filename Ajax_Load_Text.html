@@ -1,0 +1,13 @@
+<button onclick="loadDoc()">Click Me!</button>
+<div id="demo" style="font-size: 52px; font-weight: bold; font-style: italic; color: rainbow;">Hello World</div>
+
+<script>
+function loadDoc() {
+  const xhttp = new XMLHttpRequest();
+  xhttp.onload = function() {
+    document.getElementById("demo").innerHTML = this.responseText;
+  }
+  xhttp.open("GET", "hello_text_file.txt");
+  xhttp.send();
+}
+</script>

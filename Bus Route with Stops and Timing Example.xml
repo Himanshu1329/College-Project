@@ -1,0 +1,17 @@
+<busRoute>
+  <routeName>400 Bondi to Burwood</routeName>
+  <stops>
+    <stop>
+      <name>Bondi Junction</name>
+      <time>08:00</time>
+    </stop>
+    <stop>
+      <name>Central Station</name>
+      <time>08:30</time>
+    </stop>
+    <stop>
+      <name>Burwood</name>
+      <time>09:00</time>
+    </stop>
+  </stops>
+</busRoute>

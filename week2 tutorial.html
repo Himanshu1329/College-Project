@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>S20241329-Student Profile</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+    }
+	h1{
+	}
+
+    #avatar {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin-top: 20px;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>SISTC Student Profile Page</h1>
+
+  <input type="text" id="studentIdInput" placeholder="Enter Student ID">
+  <button id="showProfileBtn">Button to Show profile of Student</button>
+
+  <h2 id="greeting"></h2>
+  <img id="avatar" src="" alt="Avatar" style="display:none;">
+
+  <script>
+    const avatarImages = [
+      "https://i.pravatar.cc/150?img=1",
+      "https://i.pravatar.cc/150?img=2",
+      "https://i.pravatar.cc/150?img=3",
+      "https://i.pravatar.cc/150?img=4",
+      "https://i.pravatar.cc/150?img=5"
+    ];
+
+    const bgColors = {
+      0: "#f0f0f0", // light grey
+      1: "lightblue",
+      2: "lightgreen",
+      3: "lightpink",
+      4: "lightyellow",
+      5: "lightcoral",
+      6: "lightseagreen",
+      7: "lightsalmon",
+      8: "lightcyan",
+      9: "lavender"
+    };
+
+    document.getElementById("showProfileBtn").addEventListener("click", function () {
+      const studentId = document.getElementById("studentIdInput").value.trim();
+      if (studentId === "") {
+        alert("Please enter a Student ID.");
+        return;
+      }
+
+      // Greeting
+      document.getElementById("greeting").innerText = `Hello, Student ${studentId}!`;
+
+      // Random avatar
+      const randomIndex = Math.floor(Math.random() * avatarImages.length);
+      const avatar = document.getElementById("avatar");
+      avatar.src = avatarImages[randomIndex];
+      avatar.style.display = "block";
+
+      // Background color based on last digit
+      const lastDigit = parseInt(studentId.slice(-1));
+      const color = bgColors[lastDigit] || "#ffffff";
+      document.body.style.backgroundColor = color;
+    });
+  </script>
+
+</body>
+</html>
